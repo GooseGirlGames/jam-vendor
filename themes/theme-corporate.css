@@ -1,14 +1,52 @@
 :root {
     --font-base: "Vollkorn";
     --font-launch: "Vollkorn";
+    --color-font: #fff0f0;
     --color-bg: #000000;
-    --color-back: #2662b5;
-    --color-link: #2662b5;
-    --color-tile-bg: #f8d996;
-    --color-tile-border: #6ba823;
+    --color-back: #ffbd2b;
+    --color-link: #fff0f0;
+    --color-tile-bg: #181717;
     --color-launch:#2662b5;
-    --color-footer: #ff2b2b;
-    --color-footer-a:#ff2b2b;
-    --color-qr-dark: #000000;
-    --color-qr-light: #ffbd2b;
+    --color-footer: #524d4d;
+    --color-footer-a:#524d4d;
+    --color-footer-bg:#00000090;
+    --color-qr-dark: #181717;
+    --color-qr-light: #fff0f0;
+}
+
+.game-tile:nth-child(4n) {
+    --color-tile-border: #ff2b2b;
+    --color-link: #ff2b2b;
+}
+.game-tile:nth-child(4n + 1) {
+    --color-tile-border: #ffbd2b;
+    --color-link: #ffbd2b;
+}
+.game-tile:nth-child(4n + 2) {
+    --color-tile-border: #6ba823;
+    --color-link: #6ba823;
+}
+.game-tile:nth-child(4n + 3) {
+    --color-tile-border: #2662b5;
+    --color-link: #2662b5;
+}
+
+/*
+checking over which game the mouse is currently hovering
+we need overview since we need to
+- get the value from the game-tile in games-list
+- set the same value for the game-tile in the preview window in info-side  
+*/
+
+#overview:has(#games-list .game-tile:nth-child(4n):hover) #info-side .game-tile {
+    --color-tile-border: #ff2b2b;
+}
+#overview:has(#games-list .game-tile:nth-child(4n + 1):hover) #info-side .game-tile {
+    --color-tile-border: #ffbd2b;
+}
+#overview:has(#games-list .game-tile:nth-child(4n + 2):hover) #info-side .game-tile {
+    --color-tile-border: #6ba823;
+}
+#overview:has(#games-list .game-tile:nth-child(4n + 3):hover) #info-side .game-tile {
+    --color-tile-border: #2662b5;
 }
