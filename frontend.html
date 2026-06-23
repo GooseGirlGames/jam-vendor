@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
     <title>Bauhaus Game Jam</title>
     <link rel="icon" type="image/x-icon" href="./goose.webp">
+    <link rel="stylesheet" href="themes/theme-original.css">
     <style>
         body {
-            font-family: "Times New Roman", serif;
-            background-color: #264653;
+            font-family: var(--font-base), serif;
+            background-color: var(--color-bg);
             font-size: 1.5em;
         }
         #back {
-            color: white;
+            color: var(--color-back);
         }
         .game-tile-small {
             margin: 0.5em;
@@ -26,12 +27,12 @@
             font-size: 0.7em;
         }
         a:link, a:visited {
-            color: #264653;
+            color: var(--color-link);
         }
         .game-tile {
-            border: 4px dashed #E76F51;
+            border: 4px dashed var(--color-tile-border);
             list-style-type: none;
-            background-color: #E9C46A;
+            background-color: var(--color-tile-bg);
             padding-left: 1em;
         }
         #detail {
@@ -42,17 +43,6 @@
         }
         .year {
             font-size: 0.5em;
-        }
-        .footer {
-            font-size: 0.9em;
-            clear: both;
-            color: #aaa;
-            position: absolute;
-            bottom: 1em;
-            width: 95%;
-        }
-        .footer a {
-            color: #aaa;
         }
         #games-list {
             width: 65%;
@@ -88,9 +78,29 @@
         #launch-button {
             font-size: 48px;
             padding: 0.25em;
-            font-family: "Times New Roman", serif;
+            font-family: var(--font-launch), serif;
             font-weight: 500;
-            color: #264653;
+            color: var(--color-launch);
+        }
+        body {
+            position: relative;
+        }
+        body::after {
+            content: '';
+            display: block;
+            height: 10px;
+            /* Set same as footer's height */
+        }
+        .footer {
+            font-size: 0.9em;
+            clear: both;
+            color: var(--color-footer);
+            min-height: absolute;
+            bottom: 1em;
+            width: 95%;
+        }
+        .footer a {
+            color: var(--color-footer-a);
         }
 
     </style>
@@ -152,6 +162,15 @@
         let ready = false;
         let games = null;
         let qrcode = null;
+
+        const root = document.documentElement;
+
+        const color_qr_light = getComputedStyle(root)
+            .getPropertyValue('--color-qr-light')
+            .trim();
+        const color_qr_dark = getComputedStyle(root)
+            .getPropertyValue('--color-qr-dark')
+            .trim();
 
         function addGames(games) {
             for (const [k, v] of Object.entries(games)) {
@@ -221,8 +240,8 @@
                 text: "#",
                 width: 128 * 2,
                 height: 128 * 2,
-                colorDark : "#264653",
-                colorLight : "#E9C46A",
+                colorDark : color_qr_dark,
+                colorLight : color_qr_light,
                 correctLevel : QRCode.CorrectLevel.H
             });
         }

@@ -1,0 +1,14 @@
+:root {
+    --font-base: "Times New Roman";
+    --font-launch: "Times New Roman";
+    --color-bg: #264653;
+    --color-back: white;
+    --color-link: #264653;
+    --color-tile-bg: #E9C46A;
+    --color-tile-border: #E76F51;
+    --color-launch:#264653;
+    --color-footer: #aaa;
+    --color-footer-a:#aaa;
+    --color-qr-dark: "#264653";
+    --color-qr-light: "#E9C46A";
+}
