@@ -1,0 +1,14 @@
+:root {
+    --font-base: "Vollkorn";
+    --font-launch: "Vollkorn";
+    --color-bg: #000000;
+    --color-back: #2662b5;
+    --color-link: #2662b5;
+    --color-tile-bg: #f8d996;
+    --color-tile-border: #6ba823;
+    --color-launch:#2662b5;
+    --color-footer: #ff2b2b;
+    --color-footer-a:#ff2b2b;
+    --color-qr-dark: #000000;
+    --color-qr-light: #ffbd2b;
+}
