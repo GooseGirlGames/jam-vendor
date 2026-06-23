@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
     <title>Bauhaus Game Jam</title>
     <link rel="icon" type="image/x-icon" href="./goose.webp">
-    <link rel="stylesheet" href="themes/theme-original.css">
+    <link rel="stylesheet" href="themes/theme.css">
     <style>
         body {
             font-family: var(--font-base), serif;
             background-color: var(--color-bg);
             font-size: 1.5em;
+            color: var(--color-font);
         }
         #back {
             color: var(--color-back);
@@ -82,22 +83,22 @@
             font-weight: 500;
             color: var(--color-launch);
         }
-        body {
-            position: relative;
-        }
-        body::after {
+        /* body::after {
             content: '';
             display: block;
             height: 10px;
             /* Set same as footer's height */
-        }
         .footer {
             font-size: 0.9em;
             clear: both;
             color: var(--color-footer);
             min-height: absolute;
+            position: fixed;
             bottom: 1em;
-            width: 95%;
+            right: 1em;
+            width: 30%;
+            background-color: var(--color-footer-bg);
+            border: 4px dashed var(--color-footer);
         }
         .footer a {
             color: var(--color-footer-a);
